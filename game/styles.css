@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #101820; height: 100%; }
+body {
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+#game-canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: #1d3b2a; border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+#fallback {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+  margin: 0; padding: 4px 12px; border-radius: 999px;
+  background: rgba(8, 14, 20, 0.55); color: #d7e6ef;
+  font-size: 13px; letter-spacing: 0.02em; white-space: nowrap;
+  pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
+}
+#stage.no-js #fallback { opacity: 1; }
